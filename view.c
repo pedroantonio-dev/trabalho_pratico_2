@@ -1,24 +1,72 @@
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
 #include <locale.h>
 #include "view.h"
 
-void exibirTabela(const char *caminho){
+void exibirMenu1(const char *caminho) {
+	//APAGA O FUNDO E DEFINE OS CARACTERES DO PORTUGU�S
+	system("cls");
+	setlocale(LC_ALL, "Portuguese");
+    // DEFINE O FUNDO AZUL E LETRA BRANCA
     system("chcp 65001 > nul");
-    system("color 1F"); // Fundo azul com texto branco brilhante
-
+    system("color 1F"); 
+	//IMPRIME O MENU
     printf("\n");
-    printf("╔════════════════════════════════════════════════════════╗\n");
-    printf("║                    ARQUIVO EXISTENTE                   ║\n");
-    printf("╠════════════════════════════════════════════════════════╣\n");
-    printf("║  Arquivo: %-44.44s ║\n", caminho);
-    printf("╠═══════╦════════════════════════════════════════════════╣\n");
-    printf("║ Opção ║ Descrição                                      ║\n");
-    printf("╠═══════╬════════════════════════════════════════════════╣\n");
-    printf("║  [1]  ║ Create (inserir novo registro)                 ║\n");
-    printf("║  [2]  ║ Read   (Exibir os itens)                       ║\n");
-    printf("║  [3]  ║ Update (Editar um item existente)              ║\n");
-    printf("╚═══════╩════════════════════════════════════════════════╝\n");
-    printf("  Escolha uma opção: ");
+    printf("+--------------------------------------------------------+\n");
+    printf("�                    ARQUIVO EXISTENTE                   �\n");
+    printf("�--------------------------------------------------------�\n");
+    printf("�  Arquivo: %-44.44s �\n", caminho);
+    printf("�--------------------------------------------------------�\n");
+    printf("� Op��o � Descri��o                                      �\n");
+    printf("�-------+------------------------------------------------�\n");
+    printf("�  [1]  � Create (inserir novo registro)                 �\n");
+    printf("�  [2]  � Read   (Exibir os itens)                       �\n");
+    printf("�  [3]  � Update (Editar um item existente)              �\n");    
+    printf("+--------------------------------------------------------+\n");
+    printf("  Escolha uma op��o: ");
 }
+
+void exibirCreate(const char *caminho) {
+    // Limpa a tela e configura suporte a UTF-8 (acentos e bordas)
+    system("cls");
+    system("chcp 65001 > nul");
+    system("color 1F"); // Fundo azul e texto branco brilhante
+
+    // Imprime o cabe�alho estilizado
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("�                         CREATE                         �\n");
+    printf("�--------------------------------------------------------�\n");
+    printf("�  Cria��o de um novo item em: %-25.25s �\n", caminho);
+    printf("+--------------------------------------------------------+\n\n");
+}
+
+
+void itemCreate(const char *rotulo){
+	//IMPRIME O MENU
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("�                       %-20.20s\n",rotulo);
+    printf("+--------------------------------------------------------+\n");
+}
+
+void read(){
+	//APAGA O FUNDO E DEFINE OS CARACTERES DO PORTUGU�S
+	system("cls");
+	setlocale(LC_ALL, "Portuguese");
+	// DEFINE O FUNDO AZUL E LETRA BRANCA
+    system("chcp 65001 > nul");
+    system("color 1F");
+	//IMPRIME O MENU
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("�                       READ                             �\n");
+    printf("�--------------------------------------------------------�\n");
+    printf("� Op��o � Descri��o                                      �\n");
+    printf("�-------+------------------------------------------------�\n");
+    printf("�  [1]  � Sobrescrever tudo (apagar anterior)            �\n");
+    printf("�  [2]  � Adicionar novo item no final                   �\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("  Escolha uma op��o: ");
+}
+

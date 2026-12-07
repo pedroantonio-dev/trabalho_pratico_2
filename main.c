@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "arquivo.h"
+#include "view.h"
+/*
+	Name: Trabalho Final
+	Copyright: MIT
+	Author: Pedro Antônio Pinheiro Souto
+	Date: 07/12/26 09:52
+	Description: Ultimo trabalho para a disciplina de algoritmo
+	e programação no segundo périodo de ciência da computação no ifnmg
+*/
+/* run this program using the console pauser or add your own getch, system("pause") or input loop */
+
+int main(int argc, char *argv[]) {
+	//DECLARA O PONTEIRO QUE APONTA PARA O ARQUIVO
+	FILE *arquivo;
+	
+	//DEFINIÇÃO DO CAMINHO DO ARQUIVO
+	const char *caminho = "dados/produtos.bin";
+	
+	//DECLARA AS VARIAS DE CONFIGURAÇÃO DE ARQUIVO
+	char modo[4];
+	int opcao,sair=1;
+
+	while(sair){
+
+		//EXIBIÇÃO DO PRIMEIRO MENU
+		exibirMenu1(caminho);
+		scanf("%d", &opcao);
+
+		//CHAMA A FUNÇÃO EXTERNA PARA A CONFIGURAR O MODO
+		if (!definir_modo_arquivo(caminho, modo, &opcao)) {
+			printf("Opcao invalida!\n");
+    	}
+
+		//ABERTURA DEFINITIVA DO ARQUIVO  
+		arquivo = fopen(caminho, modo);
+
+		switch(opcao){
+			case 0:
+				sair = 0;
+				break;
+        	case 1:
+        		create(arquivo,caminho);
+        		break;
+        	case 2:
+        		while(sair){
+					read();
+					scanf("%d", &opcao);
+					switch(opcao){
+						case 1:
+							listar();
+							sair = 0;
+							break;
+						case 2:
+							sair = 0;
+							break;
+						default:
+							printf("\nOPCAO INVALIDA!\n\n");
+							system("pause");
+        					break;	
+					}
+				}
+				sair = 1;
+        		break;
+        	case 3:
+        		
+        		break;
+        	default:
+        		break;	
+		}
+	}
+	return 0;
+}

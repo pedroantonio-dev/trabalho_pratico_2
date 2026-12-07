@@ -1,6 +1,13 @@
 #ifndef VIEW_H
 #define VIEW_H
 
-void exibirTabela(const char *caminho);
+void exibirMenu1(const char *caminho);
+
+void read();
+
+void exibirCreate(const char *caminho);
+
+void itemCreate(const char *rotulo);
 
 #endif
+

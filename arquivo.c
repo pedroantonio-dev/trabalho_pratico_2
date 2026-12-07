@@ -1,17 +1,15 @@
 #include <stdio.h>
 #include <string.h>
-#include <locale.h>
 #include "arquivo.h"
 
-int definir_modo_arquivo(const char *caminho, char modo[],int opcao) {
-	setlocale(LC_ALL, "Portuguese");
+int definir_modo_arquivo(const char *caminho, char modo[],int *opcao) {
 	//DECLARA O PONTEIRO QUE APONTA PARA O ARQUIVO
 	FILE *arquivo;
 	
 	//VERIFICA SE O ARQUIVO EXISTE
 	arquivo = fopen(caminho, "rb");
 	
-	//SE ARQUIVO N√ÉO EXISTIR, DEFINE PARA CRIAR 
+	//SE ARQUIVO N√O EXISTIR, DEFINE PARA CRIAR 
 	if(arquivo == NULL){
 		strcpy(modo, "wb");
 		return 1;
@@ -19,10 +17,10 @@ int definir_modo_arquivo(const char *caminho, char modo[],int opcao) {
 		//FECHA O TESTE
 		fclose(arquivo);
         
-        //ATRIBUI√á√ÉO DA OP√á√ÉO SELECIONADA NA VARIAVEL MODO
-        switch(opcao){
+        //ATRIBUI«√O DA OP«√O SELECIONADA NA VARIAVEL MODO
+        switch(*opcao){
         	case 1:
-        		strcpy(modo, "ab");
+        		strcpy(modo, "a+b");
         		return 1;
         	case 2:
         		strcpy(modo, "rb");

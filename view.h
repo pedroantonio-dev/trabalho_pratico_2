@@ -9,5 +9,7 @@ void exibirCreate(const char *caminho);
 
 void itemCreate(const char *rotulo);
 
+void listarIten(char conteudo[]);
+
 #endif
 

@@ -51,7 +51,7 @@ int main(int argc, char *argv[]) {
 					scanf("%d", &opcao);
 					switch(opcao){
 						case 1:
-							listar();
+							listar(arquivo,caminho);
 							sair = 0;
 							break;
 						case 2:

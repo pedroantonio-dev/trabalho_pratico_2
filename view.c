@@ -70,3 +70,8 @@ void read(){
     printf("  Escolha uma opção: ");
 }
 
+void listarIten(char conteudo[]){
+    printf("%s",conteudo);
+}
+
+

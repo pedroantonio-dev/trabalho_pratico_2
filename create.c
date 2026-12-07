@@ -30,8 +30,6 @@ int create(FILE *arquivo,const char *caminho){
 	//DECLARA A VARIAVEL DO NOVO PRODUTO
 	produtos newProduto;
 	
-	char nome[100];
-	
 	//EXIBE O HEADE
 	exibirCreate(caminho);
 	

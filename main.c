@@ -1,8 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "arquivo.h"
-#include "view.h"
 /*
 	Name: Trabalho Final
 	Copyright: MIT
@@ -52,12 +50,14 @@ int main(int argc, char *argv[]) {
 					read();
 					scanf("%d", &opcao);
 					switch(opcao){
-						case 1:
-							listar(arquivo,caminho);
+						case 0:
 							sair = 0;
 							break;
+						case 1:
+							listar(arquivo,caminho);
+							break;
 						case 2:
-							sair = 0;
+							pesquisa(arquivo,caminho);
 							break;
 						default:
 							printf("\nOPCAO INVALIDA!\n\n");

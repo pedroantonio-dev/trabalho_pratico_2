@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "create.h"
+#include "data.h"
  
  /**
  * Função auxiliar que exibe o rótulo e já lê a entrada
@@ -68,7 +69,8 @@ int create(FILE *arquivo,const char *caminho){
     lerCampo("Descrição",        newProduto.Descricao,     sizeof(newProduto.Descricao));
     lerCampo("Marca",            newProduto.Marca,         sizeof(newProduto.Marca));
     lerCampo("Fornecedor",       newProduto.Fornecedor,    sizeof(newProduto.Fornecedor));
-    lerCampo("Data de Validade", newProduto.Data_Validade, sizeof(newProduto.Data_Validade));
+    lerData(newProduto.Data_Validade,
+        sizeof(newProduto.Data_Validade));
     
     //ESCREITA DOS VALORES RECEBIDOS
     if(!fwrite(&newProduto, sizeof(produtos), 1, arquivo)){

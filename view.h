@@ -11,5 +11,7 @@ void itemCreate(const char *rotulo);
 
 void listarIten(char conteudo[]);
 
+void readBusca(const char *caminho);
+
 #endif
 

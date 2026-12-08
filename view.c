@@ -64,10 +64,27 @@ void read(){
     printf("¦--------------------------------------------------------¦\n");
     printf("¦ Opção ¦ Descrição                                      ¦\n");
     printf("¦-------+------------------------------------------------¦\n");
-    printf("¦  [1]  ¦ Sobrescrever tudo (apagar anterior)            ¦\n");
-    printf("¦  [2]  ¦ Adicionar novo item no final                   ¦\n");
+    printf("¦  [0]  ¦ Sair                                           ¦\n");    
+    printf("¦  [1]  ¦ Listar todos os itens                          ¦\n");
+    printf("¦  [2]  ¦ Pesquisar um item                              ¦\n");
     printf("+--------------------------------------------------------+\n");
     printf("  Escolha uma opção: ");
+}
+
+void readBusca(const char *caminho) {
+    // Limpa a tela e configura suporte a UTF-8 (acentos e bordas)
+    system("cls");
+    system("chcp 65001 > nul");
+    system("color 1F"); // Fundo azul e texto branco brilhante
+
+    // Imprime o cabeçalho estilizado
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("¦                         READ                           ¦\n");
+    printf("¦--------------------------------------------------------¦\n");
+    printf("¦  Buscar um item em: %-25.25s ¦\n", caminho);
+    printf("+--------------------------------------------------------+\n\n");
+    printf(" Digite o código a ser procurado: ");
 }
 
 void listarIten(char conteudo[]){

@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "read.h"
 
 /**
@@ -8,7 +9,7 @@
  * @param const char *caminho
  * @return boolean
 */
-produtos *busca(FILE *arquivo,const char *caminho){
+produtos *busca(FILE *arquivo, size_t *quantidade){
 	if (arquivo == NULL)
         return NULL;
     
@@ -17,16 +18,16 @@ produtos *busca(FILE *arquivo,const char *caminho){
         return NULL;
     
     //ARMAZENA O TAMANHO DO ARQUIVO
-    tamanhoArquivo= ftell(arquivo);
+    long tamanhoArquivo= ftell(arquivo);
     
     if (tamanhoArquivo < 0 || tamanhoArquivo % sizeof(produtos) != 0)
         return NULL;
     
     //ARMAZENA A QUANTIDADE
-    quantidade = tamanhoArquivo / sizeof(produtos);
+    *quantidade = tamanhoArquivo / sizeof(produtos);
     
     // Arquivo vazio
-    if (quantidade == 0){
+    if (*quantidade == 0){
     	system("cls");
     	printf("O ARQUIVO ESTÁ VAZIO!\n\n");
     	system("pause");
@@ -34,7 +35,7 @@ produtos *busca(FILE *arquivo,const char *caminho){
 	}
     
     //CRIA UM ARRAY DO EXATO TAMANHO DA QUANTIDADE
-    produtos *listaProduto = malloc((quantidade) * sizeof(produtos));
+    produtos *listaProduto = malloc((*quantidade) * sizeof(produtos));
     
 	if (listaProduto == NULL)
 	    return NULL;
@@ -43,9 +44,9 @@ produtos *busca(FILE *arquivo,const char *caminho){
     rewind(arquivo);
     
     //COLOCA OS DADOS NO ARRAY DE PRODUTOS
-    lidos = fread(listaProduto, sizeof(*listaProduto), quantidade, arquivo);
+    size_t lidos = fread(listaProduto, sizeof(*listaProduto), *quantidade, arquivo);
 	
-	if (lidos != quantidade) {
+	if (lidos != *quantidade) {
         free(listaProduto);
         return NULL;
     }
@@ -60,8 +61,14 @@ produtos *busca(FILE *arquivo,const char *caminho){
 */
 int listar(FILE *arquivo,const char *caminho){
 	
+	size_t quantidade = 0;
+	
 	//BUSCA NO ARQUIVO O CONTEÚDO E RETORNA O CONTEUDO
-	produtos *listaProduto = busca(arquivo,caminho);
+	produtos *listaProduto = busca(arquivo,&quantidade);
+	
+	if (listaProduto == NULL) {
+    	return 0;
+	}
 	
 	//IMPREME A TABELA
 	size_t i;
@@ -76,8 +83,6 @@ int listar(FILE *arquivo,const char *caminho){
 		printf("\n");
 	}
     system("pause");
-    //FECHA O ARQUIVO
-    fclose(arquivo);
     
     free(listaProduto);
     
@@ -94,20 +99,24 @@ int listar(FILE *arquivo,const char *caminho){
 int pesquisa(FILE *arquivo,const char *caminho){
 	char texto[20];
 	size_t i;
+	size_t quantidade = 0;
 	int achado = 0;
 	
 	//BUSCA NO ARQUIVO O CONTEÚDO E RETORNA O CONTEUDO
-	produtos *listaProduto = busca(arquivo,caminho);
+	produtos *listaProduto = busca(arquivo,&quantidade);
+	
+	if (listaProduto == NULL) {
+	    return 0;
+	}
 	
 	//IMPRIME O CABEÇALHO
 	readBusca(caminho);
-	scanf(" %[^\n]", texto);
+	scanf(" %19[^\n]", texto);
 	
 	//BUSCA SE TEM UM CODIGO IDENTICO AO DIGITADO NO ARQUIVO, SE SIM IMPRIME
 	for(i=0;i<quantidade;i++){
 		if(strcmp(listaProduto[i].Codigo, texto) == 0){
 			//IMPREME A TABELA
-			size_t i;
 			system("cls");
 			listarIten(listaProduto[i].Codigo);
 			listarIten(listaProduto[i].Modelo);
@@ -125,9 +134,6 @@ int pesquisa(FILE *arquivo,const char *caminho){
 		printf("ITEM NÃO ACHADO!\n\n");
 		system("pause");
 	}
-	
-    //FECHA O ARQUIVO
-    fclose(arquivo);
     
     //LIBERA O ARRAY
     free(listaProduto);

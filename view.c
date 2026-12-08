@@ -72,12 +72,9 @@ void read(){
 }
 
 void readBusca(const char *caminho) {
-    // Limpa a tela e configura suporte a UTF-8 (acentos e bordas)
     system("cls");
     system("chcp 65001 > nul");
-    system("color 1F"); // Fundo azul e texto branco brilhante
-
-    // Imprime o cabeçalho estilizado
+    system("color 1F"); 
     printf("\n");
     printf("+--------------------------------------------------------+\n");
     printf("¦                         READ                           ¦\n");

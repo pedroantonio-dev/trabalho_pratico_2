@@ -1,22 +1,10 @@
-#ifndef CREATE_H
-#define CREATE_H
+#include <stdio.h>
+#include <stddef.h>
+#include "produto.h"
+#ifndef READ_H
+#define READ_H
 
-typedef struct {
-    char Codigo[20];
-    char Modelo[50];
-    char Descricao[150];
-    char Marca[50];
-    char Fornecedor[100];
-    char Data_Validade[15];
-} produtos;
-
-long tamanhoArquivo;
-
-size_t quantidade;
-
-size_t lidos;
-
-produtos *busca(FILE *arquivo,const char *caminho);
+produtos *busca(FILE *arquivo,size_t *quantidade);
 
 int listar(FILE *arquivo,const char *caminho);
 

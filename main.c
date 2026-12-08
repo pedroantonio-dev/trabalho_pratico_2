@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "view.h"
+#include "arquivo.h"
+#include "read.h"
+#include "produto.h"
+#include "data.h"
+#include "produto.h"
 /*
 	Name: Trabalho Final
 	Copyright: MIT
@@ -27,19 +33,25 @@ int main(int argc, char *argv[]) {
 		//EXIBIÇÃO DO PRIMEIRO MENU
 		exibirMenu1(caminho);
 		scanf("%d", &opcao);
+		if (opcao == 0) {
+		    sair = 0;
+		    continue;
+		}
 
 		//CHAMA A FUNÇÃO EXTERNA PARA A CONFIGURAR O MODO
 		if (!definir_modo_arquivo(caminho, modo, &opcao)) {
 			printf("Opcao invalida!\n");
+			continue;
     	}
 
 		//ABERTURA DEFINITIVA DO ARQUIVO  
 		arquivo = fopen(caminho, modo);
+		if (arquivo == NULL) {
+		    printf("Erro ao abrir o arquivo!\n");
+		    continue;
+		}
 
 		switch(opcao){
-			case 0:
-				sair = 0;
-				break;
         	case 1:
         		if(!create(arquivo,caminho)){
         			printf("\nERRO");

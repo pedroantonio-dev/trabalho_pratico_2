@@ -84,8 +84,21 @@ void readBusca(const char *caminho) {
     printf(" Digite o código a ser procurado: ");
 }
 
-void listarIten(char conteudo[]){
-    printf("%s\t",conteudo);
+void cabecalhoTabela(void) {
+    printf("\n");
+    printf("+------------+--------------------+---------------------------+----------------+----------------------+--------------+\n");
+    printf("| %-10s | %-18s | %-25s | %-14s | %-20s | %-12s |\n",
+           "Codigo",
+           "Modelo",
+           "Descricao",
+           "Marca",
+           "Fornecedor",
+           "Validade");
+    printf("+------------+--------------------+---------------------------+----------------+----------------------+--------------+\n");
+}
+
+void listarIten(const char conteudo[], int largura) {
+    printf("| %-*.*s ", largura, largura, conteudo);
 }
 
 void updateBusca(const char *caminho) {

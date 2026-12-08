@@ -42,12 +42,13 @@ int update(FILE *arquivo, const char *codigo){
 	produtos editProduto = listaProduto[item];
 	
 	printf("\nProduto encontrado!\n");
-	listarIten(listaProduto[item].Codigo);
-	listarIten(listaProduto[item].Modelo);
-	listarIten(listaProduto[item].Descricao);
-	listarIten(listaProduto[item].Marca);
-	listarIten(listaProduto[item].Fornecedor);
-	listarIten(listaProduto[item].Data_Validade);
+	cabecalhoTabela();
+	listarIten(listaProduto[item].Codigo,10);
+	listarIten(listaProduto[item].Modelo,18);
+	listarIten(listaProduto[item].Descricao,25);
+	listarIten(listaProduto[item].Marca,14);
+	listarIten(listaProduto[item].Fornecedor,20);
+	listarIten(listaProduto[item].Data_Validade,12);
 		printf("\n");
     printf("Codigo atual: %s\n", editProduto.Codigo);
 	

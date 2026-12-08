@@ -73,13 +73,14 @@ int listar(FILE *arquivo,const char *caminho){
 	//IMPREME A TABELA
 	size_t i;
 	system("cls");
+	cabecalhoTabela();
 	for(i=0;i<quantidade;i++){
-		listarIten(listaProduto[i].Codigo);
-		listarIten(listaProduto[i].Modelo);
-		listarIten(listaProduto[i].Descricao);
-		listarIten(listaProduto[i].Marca);
-		listarIten(listaProduto[i].Fornecedor);
-		listarIten(listaProduto[i].Data_Validade);
+		listarIten(listaProduto[i].Codigo,10);
+		listarIten(listaProduto[i].Modelo,18);
+		listarIten(listaProduto[i].Descricao,25);
+		listarIten(listaProduto[i].Marca,14);
+		listarIten(listaProduto[i].Fornecedor,20);
+		listarIten(listaProduto[i].Data_Validade,12);
 		printf("\n");
 	}
     system("pause");
@@ -114,16 +115,17 @@ int pesquisa(FILE *arquivo,const char *caminho){
 	scanf(" %19[^\n]", texto);
 	
 	//BUSCA SE TEM UM CODIGO IDENTICO AO DIGITADO NO ARQUIVO, SE SIM IMPRIME
+	cabecalhoTabela();
 	for(i=0;i<quantidade;i++){
 		if(strcmp(listaProduto[i].Codigo, texto) == 0){
 			//IMPREME A TABELA
 			system("cls");
-			listarIten(listaProduto[i].Codigo);
-			listarIten(listaProduto[i].Modelo);
-			listarIten(listaProduto[i].Descricao);
-			listarIten(listaProduto[i].Marca);
-			listarIten(listaProduto[i].Fornecedor);
-			listarIten(listaProduto[i].Data_Validade);
+			listarIten(listaProduto[i].Codigo,10);
+			listarIten(listaProduto[i].Modelo,18);
+			listarIten(listaProduto[i].Descricao,25);
+			listarIten(listaProduto[i].Marca,14);
+			listarIten(listaProduto[i].Fornecedor,20);
+			listarIten(listaProduto[i].Data_Validade,12);
 			printf("\n");
 		    system("pause");
 		    achado = 1;

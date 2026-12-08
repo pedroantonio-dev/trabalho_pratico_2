@@ -9,11 +9,14 @@ void exibirCreate(const char *caminho);
 
 void itemCreate(const char *rotulo);
 
-void listarIten(char conteudo[]);
+void cabecalhoTabela(void);
+
+void listarIten(const char conteudo[], int largura);
 
 void readBusca(const char *caminho);
 
 void updateBusca(const char *caminho);
+
 
 #endif
 

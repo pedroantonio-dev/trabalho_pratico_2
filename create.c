@@ -78,7 +78,6 @@ int create(FILE *arquivo,const char *caminho){
     	return 0;
 	}
     fflush(arquivo);
-    fclose(arquivo);
     return 1;
 }
 

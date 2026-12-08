@@ -13,5 +13,7 @@ void listarIten(char conteudo[]);
 
 void readBusca(const char *caminho);
 
+void updateBusca(const char *caminho);
+
 #endif
 

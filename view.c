@@ -88,4 +88,17 @@ void listarIten(char conteudo[]){
     printf("%s\t",conteudo);
 }
 
+void updateBusca(const char *caminho) {
+    system("cls");
+    system("chcp 65001 > nul");
+    system("color 1F"); 
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("¦                         UPDATE                         ¦\n");
+    printf("¦--------------------------------------------------------¦\n");
+    printf("¦  Buscar item a ser editado                             ¦\n");
+    printf("+--------------------------------------------------------+\n\n");
+    printf(" Digite o código a ser procurado: ");
+}
+
 

@@ -4,7 +4,7 @@
 #include "view.h"
 #include "arquivo.h"
 #include "read.h"
-#include "produto.h"
+#include "update.h"
 #include "data.h"
 #include "produto.h"
 /*
@@ -80,7 +80,7 @@ int main(int argc, char *argv[]) {
 				sair = 1;
         		break;
         	case 3:
-        		
+        		update(arquivo,caminho);
         		break;
         	default:
         		break;	

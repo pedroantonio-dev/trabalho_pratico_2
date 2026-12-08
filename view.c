@@ -21,7 +21,9 @@ void exibirMenu1(const char *caminho) {
     printf("¦-------+------------------------------------------------¦\n");
     printf("¦  [1]  ¦ Create (inserir novo registro)                 ¦\n");
     printf("¦  [2]  ¦ Read   (Exibir os itens)                       ¦\n");
-    printf("¦  [3]  ¦ Update (Editar um item existente)              ¦\n");    
+    printf("¦  [3]  ¦ Update (Editar um item existente)              ¦\n"); 
+    printf("¦  [4]  ¦ Relatorio                                      ¦\n"); 
+    printf("¦  [0]  ¦ Sair                                           ¦\n");    
     printf("+--------------------------------------------------------+\n");
     printf("  Escolha uma opção: ");
 }
@@ -64,9 +66,9 @@ void read(){
     printf("¦--------------------------------------------------------¦\n");
     printf("¦ Opção ¦ Descrição                                      ¦\n");
     printf("¦-------+------------------------------------------------¦\n");
-    printf("¦  [0]  ¦ Sair                                           ¦\n");    
     printf("¦  [1]  ¦ Listar todos os itens                          ¦\n");
     printf("¦  [2]  ¦ Pesquisar um item                              ¦\n");
+    printf("¦  [0]  ¦ Sair                                           ¦\n");    
     printf("+--------------------------------------------------------+\n");
     printf("  Escolha uma opção: ");
 }
@@ -114,4 +116,36 @@ void updateBusca(const char *caminho) {
     printf(" Digite o código a ser procurado: ");
 }
 
+void relatorios(){
+	//APAGA O FUNDO E DEFINE OS CARACTERES DO PORTUGUÊS
+	system("cls");
+	setlocale(LC_ALL, "Portuguese");
+	// DEFINE O FUNDO AZUL E LETRA BRANCA
+    system("chcp 65001 > nul");
+    system("color 1F");
+	//IMPRIME O MENU
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("¦                        RELATORIO                       ¦\n");
+    printf("¦--------------------------------------------------------¦\n");
+    printf("¦ Opção ¦ Descrição                                      ¦\n");
+    printf("¦-------+------------------------------------------------¦\n");
+    printf("¦  [1]  ¦ Listar produtos de um fornecedor específico    ¦\n");
+    printf("¦  [2]  ¦ Listar produtos de uma marca específica        ¦\n");
+    printf("¦  [0]  ¦ Sair                                           ¦\n");    
+    printf("+--------------------------------------------------------+\n");
+    printf("  Escolha uma opção: ");
+}
 
+void relatorioBusca(const char *nome) {
+    system("cls");
+    system("chcp 65001 > nul");
+    system("color 1F"); 
+    printf("\n");
+    printf("+--------------------------------------------------------+\n");
+    printf("¦                        RELATORIO                       ¦\n");
+    printf("¦--------------------------------------------------------¦\n");
+    printf("¦  Buscar %s para o relatorio \n",nome);
+    printf("+--------------------------------------------------------+\n\n");
+    printf(" Digite o código a ser procurado: ");
+}

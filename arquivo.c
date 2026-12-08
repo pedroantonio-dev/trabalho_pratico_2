@@ -28,6 +28,9 @@ int definir_modo_arquivo(const char *caminho, char modo[],int *opcao) {
         	case 3:
         		strcpy(modo, "r+b");
         		return 1;
+        	case 4:
+        		strcpy(modo, "rb");
+        		return 1;
         	default:
         		return 0;	
 		}

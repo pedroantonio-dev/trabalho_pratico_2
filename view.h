@@ -17,6 +17,8 @@ void readBusca(const char *caminho);
 
 void updateBusca(const char *caminho);
 
+void relatorios();
 
+void relatorioBusca(const char *nome);
 #endif
 

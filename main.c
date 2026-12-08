@@ -3,8 +3,10 @@
 #include <string.h>
 #include "view.h"
 #include "arquivo.h"
+#include "create.h"
 #include "read.h"
 #include "update.h"
+#include "relatorio.h"
 #include "data.h"
 #include "produto.h"
 /*
@@ -82,6 +84,28 @@ int main(int argc, char *argv[]) {
         	case 3:
         		update(arquivo,caminho);
         		break;
+			case 4:
+				while(sair){
+					relatorios();
+					scanf("%d", &opcao);
+					switch(opcao){
+						case 0:
+							sair = 0;
+							break;
+						case 1:
+							relatorioF(arquivo);
+							break;
+						case 2:
+							relatorioM(arquivo);
+							break;
+						default:
+							printf("\nOPCAO INVALIDA!\n\n");
+							system("pause");
+        					break;	
+					}
+				}
+				sair = 1;
+				break;
         	default:
         		break;	
 		}

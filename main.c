@@ -43,7 +43,9 @@ int main(int argc, char *argv[]) {
 				sair = 0;
 				break;
         	case 1:
-        		create(arquivo,caminho);
+        		if(!create(arquivo,caminho)){
+        			printf("\nERRO");
+				};
         		break;
         	case 2:
         		while(sair){

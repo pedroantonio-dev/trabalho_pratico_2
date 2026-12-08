@@ -11,7 +11,8 @@
 int listar(FILE *arquivo,const char *caminho){
 	
 	//POSICIONA O CURSO NO FINAL DO ARQUIVO
-    fseek(arquivo, 0, SEEK_END);
+    if (fseek(arquivo, 0, SEEK_END) != 0)
+        return 0;
     
     //ARMAZENA O TAMANHO DO ARQUIVO
     long tamanhoArquivo = ftell(arquivo);
@@ -23,11 +24,12 @@ int listar(FILE *arquivo,const char *caminho){
     size_t quantidade = tamanhoArquivo / sizeof(produtos);
     
     // Arquivo vazio
-    if (quantidade == 0)
+    if (quantidade == 0){
     	system("cls");
     	printf("O ARQUIVO ESTÁ VAZIO!\n\n");
     	system("pause");
         return 1;
+	}
     
     //CRIA UM ARRAY DO EXATO TAMANHO DA QUANTIDADE
     produtos *listaProduto = malloc(quantidade * sizeof(produtos));
@@ -39,7 +41,7 @@ int listar(FILE *arquivo,const char *caminho){
     rewind(arquivo);
     
     //COLOCA OS DADOS NO ARRAY DE PRODUTOS
-    size_t lidos = fread(listaProduto, sizeof(produtos), quantidade, arquivo);
+    size_t lidos = fread(listaProduto, sizeof(*listaProduto), quantidade, arquivo);
 	
 	if (lidos != quantidade) {
         free(listaProduto);
@@ -49,7 +51,7 @@ int listar(FILE *arquivo,const char *caminho){
 	//IMPREME A TABELA
 	size_t i;
 	system("cls");
-	for(i=0;i<tamanhoArquivo;i++){
+	for(i=0;i<quantidade;i++){
 		listarIten(listaProduto[i].Codigo);
 		listarIten(listaProduto[i].Modelo);
 		listarIten(listaProduto[i].Descricao);
@@ -58,7 +60,7 @@ int listar(FILE *arquivo,const char *caminho){
 		listarIten(listaProduto[i].Data_Validade);
 		printf("\n");
 	}
-    
+    system("pause");
     //FECHA O ARQUIVO
     fclose(arquivo);
     

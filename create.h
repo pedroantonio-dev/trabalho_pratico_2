@@ -14,5 +14,7 @@ void lerCampo(const char *rotulo, char *destino, int tamanhoMax);
 
 int create(FILE *arquivo,const char *caminho);
 
+int verificarCodigo(FILE *arquivo, const char *codigo);
+
 #endif
 

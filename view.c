@@ -71,7 +71,7 @@ void read(){
 }
 
 void listarIten(char conteudo[]){
-    printf("%s",conteudo);
+    printf("%s\t",conteudo);
 }
 
 
